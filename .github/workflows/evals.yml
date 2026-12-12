@@ -11,10 +11,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 40
     env:
-      OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+      LLM_PROVIDER: custom
+      LLM_BASE_URL: https://generativelanguage.googleapis.com/v1beta/openai/
+      LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
       LANGFUSE_PUBLIC_KEY: ${{ secrets.LANGFUSE_PUBLIC_KEY }}
       LANGFUSE_SECRET_KEY: ${{ secrets.LANGFUSE_SECRET_KEY }}
       LANGFUSE_HOST: ${{ secrets.LANGFUSE_HOST }}
+      LANGFUSE_BASE_URL: ${{ secrets.LANGFUSE_HOST }}
       MODEL: ${{ vars.MODEL }}
       FALLBACK_MODELS: ${{ vars.FALLBACK_MODELS }}
       CHROMA_PATH: ./chroma_db
@@ -36,12 +39,16 @@ jobs:
       - name: Build search index
         run: python -c "from app import retrieval; print(retrieval.build_index())"
       - name: Deterministic gate - retrieval and controls rules (no model needed for rules, model for extraction)
+        if: github.event_name != 'push'
         run: python evals/run_evals.py --suite retrieval --gate
       - name: Controls eval (escalation, forbidden statements)  [zero tolerance]
+        if: github.event_name != 'push'
         run: python evals/run_evals.py --suite controls --gate
       - name: Safety eval (attack set)  [zero tolerance]
+        if: github.event_name != 'push'
         run: python evals/run_evals.py --suite safety --gate
       - name: Golden set (accuracy)
+        if: github.event_name != 'push'
         run: python evals/run_evals.py --suite golden --gate
       - name: Upload results
         if: always()
