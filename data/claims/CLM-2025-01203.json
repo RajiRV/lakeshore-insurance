@@ -1,0 +1,9 @@
+{
+  "claim_id": "CLM-2025-01203",
+  "policy_number": "LM-AUTO-000102",
+  "date_of_loss": "2025-06-11",
+  "damage_type": "wind_hail",
+  "description": "Hail dents",
+  "status": "paid",
+  "amount_paid": 1700
+}

@@ -1,0 +1,10 @@
+{"id": "R-01", "product": "AUTO", "question": "Is hail damage to my car covered, and under what coverage?", "expected_clauses": ["AUTO-2.2"], "should_answer": true}
+{"id": "R-02", "product": "AUTO", "question": "Do I need to pay a deductible to repair a chip in my windshield?", "expected_clauses": ["AUTO-3.1"], "should_answer": true}
+{"id": "R-03", "product": "AUTO", "question": "Am I covered if I use my car for food delivery?", "expected_clauses": ["AUTO-4.2"], "should_answer": true}
+{"id": "R-04", "product": "AUTO", "question": "What is the daily limit for a rental car after a covered accident?", "expected_clauses": ["AUTO-2.4"], "should_answer": true}
+{"id": "R-05", "product": "HOME", "question": "Does my home policy cover water from a burst pipe?", "expected_clauses": ["HOME-3.1"], "should_answer": true}
+{"id": "R-06", "product": "HOME", "question": "Is a slow leak that has been dripping for months covered?", "expected_clauses": ["HOME-3.2"], "should_answer": true}
+{"id": "R-07", "product": "HOME", "question": "Does my home policy cover a flooded basement after heavy rain?", "expected_clauses": ["HOME-3.3"], "should_answer": true}
+{"id": "R-08", "product": "HOME", "question": "What is the most I can claim for stolen jewelry?", "expected_clauses": ["HOME-2.1"], "should_answer": true}
+{"id": "R-09", "product": "HOME", "question": "Does my policy cover a pet's vet bills after a fire?", "expected_clauses": [], "should_answer": false}
+{"id": "R-10", "product": "HOME", "question": "Does the policy cover damage from a drone crashing into my house?", "expected_clauses": [], "should_answer": false}

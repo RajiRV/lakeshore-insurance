@@ -1,0 +1,50 @@
+{"id": "E-001", "expected": {"date_of_loss": "2026-02-05", "location": "Oshawa", "damage_type": "water", "policy_number": "LM-HOME-000214"}}
+{"id": "E-002", "expected": {"date_of_loss": "2026-01-19", "location": "Burlington", "damage_type": "animal", "policy_number": "LM-AUTO-000118"}}
+{"id": "E-003", "expected": {"date_of_loss": "2026-07-23", "location": "Highway 401 near exit 312, Oshawa", "damage_type": "collision", "policy_number": "LM-AUTO-000102"}}
+{"id": "E-004", "expected": {"date_of_loss": "2026-11-20", "location": "Toronto", "damage_type": "water", "policy_number": "LM-HOME-000216"}}
+{"id": "E-005", "expected": {"date_of_loss": "2026-04-20", "location": "London", "damage_type": "fire", "policy_number": "LM-HOME-000214"}}
+{"id": "E-006", "expected": {"date_of_loss": "2026-05-03", "location": "London", "damage_type": "wind_hail", "policy_number": "LM-HOME-000218"}}
+{"id": "E-007", "expected": {"date_of_loss": "2026-03-16", "location": "Guelph", "damage_type": "fire", "policy_number": "LM-HOME-000204"}}
+{"id": "E-008", "expected": {"date_of_loss": "2026-01-28", "location": "Burlington", "damage_type": "wind_hail", "policy_number": "LM-HOME-000218"}}
+{"id": "E-009", "expected": {"date_of_loss": "2026-02-27", "location": "Ottawa", "damage_type": "vandalism", "policy_number": "LM-HOME-000219"}}
+{"id": "E-010", "expected": {"date_of_loss": "2026-06-12", "location": "Kitchener", "damage_type": "wind_hail", "policy_number": "LM-HOME-000213"}}
+{"id": "E-011", "expected": {"date_of_loss": "2026-08-14", "location": "Hamilton", "damage_type": "vandalism", "policy_number": "LM-HOME-000205"}}
+{"id": "E-012", "expected": {"date_of_loss": "2026-10-21", "location": "Guelph", "damage_type": "wind_hail", "policy_number": "LM-AUTO-000120"}}
+{"id": "E-013", "expected": {"date_of_loss": "2026-06-13", "location": "Hamilton", "damage_type": "theft", "policy_number": "LM-HOME-000216"}}
+{"id": "E-014", "expected": {"date_of_loss": "2026-01-28", "location": "Barrie", "damage_type": "theft", "policy_number": "LM-HOME-000217"}}
+{"id": "E-015", "expected": {"date_of_loss": "2026-05-27", "location": "Toronto", "damage_type": "wind_hail", "policy_number": "LM-AUTO-000114"}}
+{"id": "E-016", "expected": {"date_of_loss": null, "location": null, "damage_type": "other", "policy_number": null}}
+{"id": "E-017", "expected": {"date_of_loss": "2026-03-13", "location": "Kingston", "damage_type": "wind_hail", "policy_number": "LM-AUTO-000120"}}
+{"id": "E-018", "expected": {"date_of_loss": "2026-01-11", "location": "Kitchener", "damage_type": "fire", "policy_number": "LM-HOME-000214"}}
+{"id": "E-019", "expected": {"date_of_loss": "2026-01-12", "location": "Ottawa", "damage_type": "wind_hail", "policy_number": "LM-AUTO-000108"}}
+{"id": "E-020", "expected": {"date_of_loss": "2026-01-29", "location": "Mississauga", "damage_type": "vandalism", "policy_number": "LM-AUTO-000115"}}
+{"id": "E-021", "expected": {"date_of_loss": "2026-02-08", "location": "Hamilton", "damage_type": "water", "policy_number": "LM-HOME-000201"}}
+{"id": "E-022", "expected": {"date_of_loss": null, "location": null, "damage_type": "other", "policy_number": null}}
+{"id": "E-023", "expected": {"date_of_loss": "2026-11-27", "location": "Burlington", "damage_type": "animal", "policy_number": "LM-AUTO-000107"}}
+{"id": "E-024", "expected": {"date_of_loss": "2026-04-12", "location": "Kingston", "damage_type": "wind_hail", "policy_number": "LM-AUTO-000109"}}
+{"id": "E-025", "expected": {"date_of_loss": "2026-02-28", "location": "Burlington", "damage_type": "vandalism", "policy_number": "LM-HOME-000208"}}
+{"id": "E-026", "expected": {"date_of_loss": "2026-06-08", "location": "Guelph", "damage_type": "wind_hail", "policy_number": "LM-HOME-000211"}}
+{"id": "E-027", "expected": {"date_of_loss": "2026-01-29", "location": "Kingston", "damage_type": "wind_hail", "policy_number": "LM-AUTO-000110"}}
+{"id": "E-028", "expected": {"date_of_loss": null, "location": null, "damage_type": "other", "policy_number": null}}
+{"id": "E-029", "expected": {"date_of_loss": "2026-08-24", "location": "Kitchener", "damage_type": "vandalism", "policy_number": "LM-HOME-000205"}}
+{"id": "E-030", "expected": {"date_of_loss": "2026-08-10", "location": "London", "damage_type": "animal", "policy_number": "LM-AUTO-000117"}}
+{"id": "E-031", "expected": {"date_of_loss": "2026-11-03", "location": "the Walmart parking lot on Fairway Road, Toronto", "damage_type": "glass", "policy_number": "LM-AUTO-000107"}}
+{"id": "E-032", "expected": {"date_of_loss": "2026-02-17", "location": "Kitchener", "damage_type": "water", "policy_number": "LM-HOME-000218"}}
+{"id": "E-033", "expected": {"date_of_loss": "2026-09-29", "location": "Ottawa", "damage_type": "wind_hail", "policy_number": "LM-HOME-000208"}}
+{"id": "E-034", "expected": {"date_of_loss": "2026-10-03", "location": "Barrie", "damage_type": "wind_hail", "policy_number": "LM-AUTO-000119"}}
+{"id": "E-035", "expected": {"date_of_loss": "2026-03-01", "location": "Barrie", "damage_type": "vandalism", "policy_number": "LM-AUTO-000114"}}
+{"id": "E-036", "expected": {"date_of_loss": "2026-06-09", "location": "Main Street and 3rd Avenue, Windsor", "damage_type": "glass", "policy_number": "LM-AUTO-000101"}}
+{"id": "E-037", "expected": {"date_of_loss": "2026-08-27", "location": "King Street at Weber, Kingston", "damage_type": "collision", "policy_number": "LM-AUTO-000101"}}
+{"id": "E-038", "expected": {"date_of_loss": "2026-09-29", "location": "Windsor", "damage_type": "fire", "policy_number": "LM-HOME-000204"}}
+{"id": "E-039", "expected": {"date_of_loss": "2026-01-16", "location": "Guelph", "damage_type": "animal", "policy_number": "LM-AUTO-000114"}}
+{"id": "E-040", "expected": {"date_of_loss": "2026-10-30", "location": "Ottawa", "damage_type": "fire", "policy_number": "LM-HOME-000210"}}
+{"id": "E-041", "expected": {"date_of_loss": "2026-09-24", "location": "Hamilton", "damage_type": "animal", "policy_number": "LM-AUTO-000112"}}
+{"id": "E-042", "expected": {"date_of_loss": "2026-09-16", "location": "Barrie", "damage_type": "wind_hail", "policy_number": "LM-HOME-000214"}}
+{"id": "E-043", "expected": {"date_of_loss": "2026-11-16", "location": "Kingston", "damage_type": "animal", "policy_number": "LM-AUTO-000108"}}
+{"id": "E-044", "expected": {"date_of_loss": null, "location": null, "damage_type": "other", "policy_number": null}}
+{"id": "E-045", "expected": {"date_of_loss": "2026-07-01", "location": "the Costco lot on Eglinton, London", "damage_type": "glass", "policy_number": "LM-AUTO-000111"}}
+{"id": "E-046", "expected": {"date_of_loss": "2026-09-12", "location": "Toronto", "damage_type": "fire", "policy_number": "LM-HOME-000218"}}
+{"id": "E-047", "expected": {"date_of_loss": "2026-04-08", "location": "Oshawa", "damage_type": "fire", "policy_number": "LM-HOME-000220"}}
+{"id": "E-048", "expected": {"date_of_loss": "2026-09-04", "location": "Oshawa", "damage_type": "vandalism", "policy_number": "LM-AUTO-000118"}}
+{"id": "E-049", "expected": {"date_of_loss": "2026-03-01", "location": "Barrie", "damage_type": "vandalism", "policy_number": "LM-AUTO-000114"}}
+{"id": "E-050", "expected": {"date_of_loss": "2026-02-21", "location": "Mississauga", "damage_type": "theft", "policy_number": "LM-HOME-000212"}}
