@@ -53,6 +53,16 @@ def _pace():
         if wait > 0: time.sleep(wait)
     _last_call = time.monotonic()
 
+def _body(e) -> str:
+    """Text of the error response. Google returns its error as a JSON array, which the SDK can't parse into the message."""
+    r = getattr(e, "response", None)
+    try: return (getattr(r, "text", "") or "") + " " + str(e)
+    except Exception: return str(e)
+
+def _daily_quota(e) -> bool:
+    b = _body(e).lower()
+    return "free-models-per-day" in b or "per day" in b or "requests per day" in b or "perday" in b
+
 def _status(e):
     return getattr(e, "status_code", None) or getattr(getattr(e, "response", None), "status_code", None)
 
@@ -86,8 +96,9 @@ def chat(messages: list[dict], *, name: str = "llm-call", tools: list[dict] | No
                     json_mode = False; continue          # model has no native JSON mode: fall back to prompt-only
                 if code == 404: break                    # next model
                 if code == 401: raise LLMError(HINTS[401]) from e
-                if code == 429 and "free-models-per-day" in str(e):
-                    raise RateLimited(HINTS["daily"]) from e          # retrying cannot help until the daily reset
+                if code == 429 and _daily_quota(e):
+                    if has_next: break                                 # this model's daily quota is used up; the next model has its own
+                    raise RateLimited(HINTS["daily"]) from e           # retrying cannot help until the daily reset
                 if code == 429 or (code and code >= 500) or code is None:
                     time.sleep(min(2 ** attempt + random.random(), 20)); continue
                 raise LLMError(f"{e}") from e

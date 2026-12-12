@@ -27,7 +27,8 @@ Switching model is one line. Other OpenAI-compatible providers work with the sam
 Free-tier note: on the free tier Google may use your prompts to improve its products. The course data is synthetic. Never paste real customer data into any free model.
 
 ## Free-tier limits to know
-- **Google AI Studio free tier:** per-minute and per-day request limits that change over time; the client retries and falls back to your backup model.
+- **Google AI Studio free tier:** per-minute and per-day request limits that change over time. When we checked (Dec 2026), `gemini-3.5-flash-lite` allowed **500 requests per day**, counted per model. One course notebook uses roughly 100 to 200 calls, so spread long runs across days. When one model's daily quota is used up, the client moves to the next model in `FALLBACK_MODELS` (each has its own quota). The quota resets daily. Check your usage at https://ai.dev/rate-limit.
+- **Long loops:** set `LLM_MIN_INTERVAL=4` (seconds between calls) to stay under the per-minute limit.
 - **Langfuse Cloud free plan:** monthly usage limit; traces beyond it are dropped.
 - **Hugging Face Spaces (free):** sleeps when idle; first visit takes about 30 seconds.
 - **Colab:** sessions end; your Chroma index lives in `MyDrive/fde-course/chroma/` so it survives.
