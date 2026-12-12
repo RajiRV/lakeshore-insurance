@@ -86,7 +86,8 @@ def chat(messages: list[dict], *, name: str = "llm-call", tools: list[dict] | No
                 _pace()
                 r = client.chat.completions.create(**kw)
                 msg = r.choices[0].message
-                tcs = [{"id": t.id, "name": t.function.name, "arguments": json.loads(t.function.arguments or "{}")}
+                tcs = [{"id": t.id, "name": t.function.name, "arguments": json.loads(t.function.arguments or "{}"),
+                        **({"extra_content": ec} if (ec := (getattr(t, "model_extra", None) or {}).get("extra_content")) else {})}
                        for t in (msg.tool_calls or [])]
                 u = getattr(r, "usage", None)
                 return LLMResult(msg.content or "", m, tcs, u.model_dump() if u else {}, r)
@@ -105,6 +106,14 @@ def chat(messages: list[dict], *, name: str = "llm-call", tools: list[dict] | No
         # this model is exhausted -> try the next one
     code = _status(last)
     raise (RateLimited if code == 429 else ModelUnavailable)(HINTS.get(code, str(last)))
+
+def tool_call_message(r: "LLMResult") -> dict:
+    """The assistant message to append to the conversation after the model asked for tools.
+    Gemini 3 models attach a 'thought signature' to each tool call and reject the next request if it is not sent back (HTTP 400),
+    so extra_content is carried through unchanged."""
+    return {"role": "assistant", "content": r.text or None, "tool_calls": [
+        {"id": tc["id"], "type": "function", "function": {"name": tc["name"], "arguments": json.dumps(tc["arguments"])},
+         **({"extra_content": tc["extra_content"]} if tc.get("extra_content") else {})} for tc in r.tool_calls]}
 
 _JSON_RE = re.compile(r"\{.*\}", re.S)
 def parse_json(text: str) -> dict:

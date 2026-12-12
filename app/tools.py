@@ -32,8 +32,7 @@ def run_tool_loop(messages: list[dict], dispatcher, max_steps: int = 4, name: st
     for step in range(max_steps):
         r = llm.chat(messages, name=f"{name}-{step}", tools=TOOL_DEFS, max_tokens=1500)
         if not r.tool_calls: return r.text, log
-        messages.append({"role": "assistant", "content": r.text or None, "tool_calls": [
-            {"id": tc["id"], "type": "function", "function": {"name": tc["name"], "arguments": json.dumps(tc["arguments"])}} for tc in r.tool_calls]})
+        messages.append(llm.tool_call_message(r))
         for tc in r.tool_calls:
             out = dispatcher(tc["name"], tc["arguments"]); log.append({"tool": tc["name"], "args": tc["arguments"], "result": json.loads(out)})
             messages.append({"role": "tool", "tool_call_id": tc["id"], "content": out})
