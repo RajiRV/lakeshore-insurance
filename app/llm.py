@@ -43,6 +43,16 @@ HINTS = {
  401: "Unauthorized: check LLM_API_KEY in Colab Secrets and that notebook access is on.",
 }
 
+_last_call = 0.0
+def _pace():
+    """Optional spacing between calls (LLM_MIN_INTERVAL seconds) so batch runs stay under free-tier per-minute limits."""
+    global _last_call
+    gap = float(os.getenv("LLM_MIN_INTERVAL", "0") or 0)
+    if gap > 0:
+        wait = _last_call + gap - time.monotonic()
+        if wait > 0: time.sleep(wait)
+    _last_call = time.monotonic()
+
 def _status(e):
     return getattr(e, "status_code", None) or getattr(getattr(e, "response", None), "status_code", None)
 
@@ -63,6 +73,7 @@ def chat(messages: list[dict], *, name: str = "llm-call", tools: list[dict] | No
                 if tools: kw["tools"] = tools
                 if json_mode: kw["response_format"] = {"type": "json_object"}
                 if s.langfuse_public_key: kw.update(name=name, metadata=metadata or {})
+                _pace()
                 r = client.chat.completions.create(**kw)
                 msg = r.choices[0].message
                 tcs = [{"id": t.id, "name": t.function.name, "arguments": json.loads(t.function.arguments or "{}")}

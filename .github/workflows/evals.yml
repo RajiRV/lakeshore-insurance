@@ -11,7 +11,7 @@ concurrency:
 jobs:
   test-and-gate:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 75
     env:
       LLM_PROVIDER: custom
       LLM_BASE_URL: https://generativelanguage.googleapis.com/v1beta/openai/
@@ -23,6 +23,7 @@ jobs:
       MODEL: ${{ vars.MODEL }}
       FALLBACK_MODELS: ${{ vars.FALLBACK_MODELS }}
       CHROMA_PATH: ./chroma_db
+      LLM_MIN_INTERVAL: "4"   # seconds between model calls: stays under the free-tier per-minute limit
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
